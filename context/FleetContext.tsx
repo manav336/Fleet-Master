@@ -326,8 +326,9 @@ export const FleetProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         }
     } catch (error) {
         if (!silent) {
-            console.error("Manual Fetch failed", error);
-            alert("Could not fetch data. Check your internet connection or the Script URL.");
+            console.warn("Manual Fetch failed", error);
+            const msg = error instanceof Error ? error.message : "Unknown Error";
+            alert(`Unable to load data.\nError: ${msg}\n\nPlease check:\n1. Internet Connection\n2. Google Script URL is correct\n3. Script is deployed as 'Web App' with access 'Anyone'`);
         } 
         // In silent mode, we swallow the error to prevent console spam during polling
     } finally {
