@@ -1,0 +1,9 @@
+{
+  "name": "FleetMaster Pro",
+  "description": "A comprehensive Fleet Management System featuring role-based access for Administrators and Drivers, real-time trip tracking, automated invoicing, and secure data handling.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
